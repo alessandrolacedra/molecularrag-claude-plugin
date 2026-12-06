@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "molecularrag": {
+      "type": "http",
+      "url": "https://molecularrag.com/mcp/directory"
+    }
+  }
+}

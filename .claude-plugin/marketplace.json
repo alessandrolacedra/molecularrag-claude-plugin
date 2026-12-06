@@ -1,0 +1,15 @@
+{
+  "name": "molecularrag",
+  "description": "The MolecularRAG plugin: study from your own books in Claude.",
+  "owner": {
+    "name": "MolecularRAG",
+    "url": "https://molecularrag.com"
+  },
+  "plugins": [
+    {
+      "name": "molecularrag",
+      "source": "./",
+      "description": "Study from your own PDF and EPUB books in Claude: cited answers with printed pages, interactive figures, exams studied as a course, and chapter material for slides and quizzes, through the MolecularRAG connector."
+    }
+  ]
+}

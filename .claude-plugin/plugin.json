@@ -1,0 +1,14 @@
+{
+  "name": "molecularrag",
+  "displayName": "MolecularRAG",
+  "version": "1.0.0",
+  "description": "Study from your own PDF and EPUB books in Claude: cited answers with printed pages, interactive figures, exams studied as a course, and chapter material for slides and quizzes, through the MolecularRAG connector.",
+  "author": {
+    "name": "MolecularRAG",
+    "url": "https://molecularrag.com"
+  },
+  "homepage": "https://molecularrag.com",
+  "privacyPolicyUrl": "https://molecularrag.com/privacy",
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png"
+}
