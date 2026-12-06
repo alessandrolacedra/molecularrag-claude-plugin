@@ -17,6 +17,7 @@ MolecularRAG holds the person's own books (PDFs and EPUBs they added), parsed wi
 - A question that lives in one chapter or section: `read_book(book, row=<row>, whole=true)`, continuing with `cursor` while the result says so. When the row is refused as too large, use `answer(book, question, row=<row>)`.
 - Several scattered facts, names, numbers or labels: ONE `search_book(book, query=<one>, queries=[<the others>], lines=true)`; `how="meaning"` for concepts, `how="words"` for exact names, numbers or printed labels ("Figure 15-21"). Answer from the lines that state the fact; read on only where a line does not, with `read_book(book, chunk_id=...)` or `pages=...`.
 - `read_book` also opens printed `pages` ("87-92"), a printed `label` ("Table 3", "(2.5)") with its parsed table, or batches `chunk_ids=[...]` / `labels=[...]`. It never reads the whole book in one call. Use it when the person asks for the passage or needs more context around a hit.
+- `ask_whole_book(book, question)` reads the WHOLE book for a question that spans it; it is free to the person but limited to a few a day, so use it only when `answer` and a search cannot settle the question.
 
 ## 3. Figures: looking is not showing
 - `book_figure(book, figure_id=... or label=...)` hands YOU one figure (picture, caption, page), e.g. to read small labels before explaining them. The person sees nothing from it.
