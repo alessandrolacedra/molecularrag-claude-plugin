@@ -39,14 +39,12 @@ MolecularRAG holds the person's own books (PDFs and EPUBs they added), parsed wi
 - `readiness=true` shows progress, `mock=N` draws a mock set. A rehearsal or a simulated student passes `practice=true`, and nothing is filed.
 - `exam_coverage(exam_id, book)` shows units, matched books and unmatched questions.
 
-## 6. Review cards and notebook
+## 6. Review cards
 - To practise a book, start from `review_cards(book, cards="due")`: what to review now, the most forgotten at the top, then new cards. Put the front to the person, let them answer, then give the back.
 - `review_cards(book)` counts the map's concepts known / to review / unmarked; `cards="review"|"unmarked"|"know"|"all"` lists them by theme.
 - After each answer: `mark_review_card(book, node, rating="again"|"hard"|"good"|"easy")` (a map concept also takes its `name`); spaced repetition decides when it returns. `mark="know"|"review"|"clear"` marks a concept by hand, with the exact values `review_cards` returned.
 - Cards for a chapter, only after reading it: `mark_review_card(book, cards=[{front, back, pages}])`, one fact per card, the back from the book with its printed pages; a figure card adds `figure_id` and `cover`, a printed label to hide.
 - A card with `cover`: show its figure, `move_viewer(book, label=<cover>, highlights="cover")`, let the person name it, then `highlights="on"` reveals it.
-- `notebook_notes(book)` reads the notes in page order; `card=true` gives the study card.
-- `add_notebook_note(book, text, page=...)` saves a short note at its printed page.
 
 ## 7. Material for slides, study pages and quizzes
 - When the person asks for slides, a study page, a quiz or a glossary from a chapter: `artifact_kit(book, row, terms=[...])` gives its tables as numbers, formulas with their symbols, the chapter's own problems as quiz items, glossary entries and figures, about 12k characters in all; `parts=["formulas"]` (or tables, quiz, glossary, figures) returns only those, whole. Build from it and keep each item's page; a value or a symbol's meaning the book does not state stays empty (`not_defined_here`): say so, never invent it.
