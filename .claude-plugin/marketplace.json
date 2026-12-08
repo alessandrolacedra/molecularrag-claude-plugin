@@ -9,7 +9,7 @@
     {
       "name": "molecularrag",
       "source": "./",
-      "description": "Work from your own PDF and EPUB books and documents in Claude, for whatever you are doing: cited answers with printed pages, interactive figures, tables, glossaries and formulas to build any artifact, exams and review cards, through the MolecularRAG connector."
+      "description": "Your own PDF and EPUB books and documents in Claude, through the MolecularRAG connector: answers cited to the printed page, figures shown and zoomed, and artifacts (slides, cheat sheets, plans, quizzes, interactive pages) built from the book's own tables, formulas, terms and figures. Also exams to practise on and review cards."
     }
   ]
 }

@@ -1,6 +1,6 @@
 ---
 name: study-from-books
-description: "Read, search, show and build from the person's own MolecularRAG books and documents (any PDF or EPUB), for whatever they are doing: which tool fits a question, a passage, a figure, a table, an artifact, an exam or a new book, and how to cite printed pages. Use for their books, not general web queries."
+description: "The person's own uploaded books and documents (PDF, EPUB) in MolecularRAG. Use whenever they point at one of them (\"my book\", a title, \"page 212\", \"figure 7.6\", \"chapter 3\") or request something that should come from their copy rather than from memory: an answer with its printed page, a passage read in full, a figure shown and zoomed, or an artifact built from the book's own material (slides, a cheat sheet, a plan, a quiz, an interactive page) using its tables, formulas, terms and figures. Also for practising on an exam they uploaded and for adding a new file. Says which tool to call for each and how to cite."
 ---
 
 # Work from the person's MolecularRAG books
