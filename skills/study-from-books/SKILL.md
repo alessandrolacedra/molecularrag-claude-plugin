@@ -1,11 +1,11 @@
 ---
 name: study-from-books
-description: "Read, search, show and study the person's own MolecularRAG books (PDFs and EPUBs): which tool fits a question, a passage, a figure, an exam or a new book, and how to cite printed pages. Use for their books, not general web queries."
+description: "Read, search, show and build from the person's own MolecularRAG books and documents (any PDF or EPUB), for whatever they are doing: which tool fits a question, a passage, a figure, a table, an artifact, an exam or a new book, and how to cite printed pages. Use for their books, not general web queries."
 ---
 
-# Study from the person's MolecularRAG books
+# Work from the person's MolecularRAG books
 
-MolecularRAG holds the person's own books (PDFs and EPUBs they added), parsed with their figures, tables and printed pages. Answer from the book by reading it, never from memory; when the book is silent, say so.
+MolecularRAG holds the person's own books and documents (any PDF or EPUB they added), parsed with their figures, tables and printed pages. Serve what the person is doing with them, whatever it is: looking something up, studying, teaching, writing, planning or building something from the book. Answer from the book by reading it, never from memory; when the book is silent, say so.
 
 ## 1. Find the book and keep its map
 - `list_books(query=<title or author words>)` gives the `book` name; without `query` it lists the whole shelf, headed by the signed-in account, its credit and its shelf.
@@ -28,7 +28,7 @@ MolecularRAG holds the person's own books (PDFs and EPUBs they added), parsed wi
 - Each `present` opens a NEW viewer. Once one is open, move it: `move_viewer(book, figure_id=...)`, `figure_ids=[...]` to add figures, `label=<words printed on the figure>` to light a part, `zoom="in"|"out"|"fit"`, `page=...` for a whole page, `show="all"` back to every picture. A new `present` only when the person scrolled away from the viewer or asks for a new one.
 - In a voice conversation every call lands before your words are heard: move the viewer ONCE per turn, to the figure you are about to explain, and light its parts with `move_viewer(label=..., said_before=<your words before that name>)`.
 
-## 4. Exams studied as a course
+## 4. Exams: a course from the book
 - `exam_study()` lists the loaded exams; `exam_study(exam_id, book)` shows the course parts and what the book covers; `part=N` gives that part's questions WITHOUT answers, with the book's passages.
 - Put one question at a time to the person and wait for their own answer; never answer for them. Only then `exam_study(exam_id, book, answer_for=<question id>)` gives the reference: compare, citing the book's page.
 - `readiness=true` shows progress, `mock=N` draws a mock set. A rehearsal or a simulated student passes `practice=true`, and nothing is filed.
@@ -42,9 +42,9 @@ MolecularRAG holds the person's own books (PDFs and EPUBs they added), parsed wi
 - Cards for a chapter, only after reading it: `mark_review_card(book, cards=[{front, back, pages}])`, one fact per card, the back from the book with its printed pages; a figure card adds `figure_id` and `cover`, a printed label to hide.
 - A card with `cover`: show its figure, `move_viewer(book, label=<cover>, highlights="cover")`, let the person name it, then `highlights="on"` reveals it.
 
-## 6. Material for slides, study pages and quizzes
-- When the person asks for slides, a study page, a quiz or a glossary from a chapter: `artifact_kit(book, row, terms=[...])` gives its tables as numbers, formulas with their symbols, the chapter's own problems as quiz items, glossary entries and figures, about 12k characters in all; `parts=["formulas"]` (or tables, quiz, glossary, figures) returns only those, whole. Build from it and keep each item's page; a value or a symbol's meaning the book does not state stays empty (`not_defined_here`): say so, never invent it.
-- For the WHOLE book (a book-wide glossary, a concept map, an overview page): `artifact_kit(book, scope="book")` gives its concept map (themes, concepts with pages, links) and its glossary (each term with the book's own defining sentence and page); `parts=["glossary"]` or `["map"]` one of them. A part the book does not have yet is named in `missing`: say so.
+## 6. Building something from a book
+- When the person wants to make something from a chapter (a page, slides, a table, a quiz, a list, a plan, any artifact): `artifact_kit(book, row, terms=[...])` gives the chapter's tables as numbers, formulas with their symbols, the problems it sets as quiz items, glossary entries and figures, about 12k characters in all; a part the chapter does not have comes back empty; `parts=["formulas"]` (or tables, quiz, glossary, figures) returns only those, whole. Build from it and keep each item's page; a value or a symbol's meaning the book does not state stays empty (`not_defined_here`): say so, never invent it.
+- For the WHOLE book (a book-wide glossary, a map of its themes, an overview): `artifact_kit(book, scope="book")` gives its concept map (themes, concepts with pages, links) and its glossary (each term with the book's own defining sentence and page); `parts=["glossary"]` or `["map"]` one of them. A part the book does not have yet is named in `missing`: say so.
 
 ## 7. Adding a book
 - When the person asks to add or upload a book: `add_material(kind="pdf")` (`"epub"` for an EPUB), with `title` only if they said one. Give them the link as a link they can tap: it opens a page where they pick the file on their own device, see the price, and the book is added only when they press its button. A file dropped into the chat does not reach MolecularRAG.
