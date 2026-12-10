@@ -31,7 +31,7 @@ MolecularRAG holds the person's own books and documents (any PDF or EPUB they ad
 ## 4. Exams: a course from the book
 - `exam_study()` lists the loaded exams; `exam_study(exam_id, book)` shows the course parts and what the book covers; `part=N` gives that part's questions WITHOUT answers, with the book's passages.
 - Put one question at a time to the person and wait for their own answer; never answer for them. Only then `exam_study(exam_id, book, answer_for=<question id>)` gives the reference: compare, citing the book's page.
-- `readiness=true` shows progress, `mock=N` draws a mock set. A rehearsal or a simulated student passes `practice=true`, and nothing is filed.
+- `readiness=true` shows progress, `mock=N` draws a mock set and `record_exam_result(exam_id, book, question_id, result='right'|'partial'|'wrong')` keeps how they did (never their words). A rehearsal or a simulated student passes `practice=true`, and nothing is filed.
 - `exam_study(exam_id, book, coverage=true)` shows units, matched books and unmatched questions, $0.
 - No exam loaded yet: `add_material(kind="exam", book=...)` returns the link to that book's Exams tab on the site, where the person adds it (a file or pasted text); then `exam_study()` lists it.
 
