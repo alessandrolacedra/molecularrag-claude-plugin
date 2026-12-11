@@ -1,10 +1,10 @@
 ---
 name: study-from-books
-description: "Use when asked about a book, textbook, paper, libro, capitolo, PDF, EPUB, chapter, page, figure, or exam — books live on MolecularRAG, not local files. Loads the required MolecularRAG tool workflow: slugs, translations, page/EPUB citations, figures, study kits, exams, and adding files. Do not use for web searches, coding, or trivia."
+description: "Use when asked about a book, textbook, paper, libro, capitolo, PDF, EPUB, uploading, chapter, page, figure, or exam — books live on MolecularRAG, not local files. Loads the required MolecularRAG tool workflow: slugs, translations, page/EPUB citations, figures, study kits, exams, and adding files. Do not use for web searches, coding, or trivia."
 license: MIT
 metadata:
   author: MolecularRAG
-  version: "1.5.6"
+  version: "1.5.7"
   tags:
     - books
     - pdf
@@ -19,19 +19,21 @@ metadata:
 
 MolecularRAG holds the person's PDF and EPUB books with figures, tables, and printed pages. All books and exams live on the MolecularRAG server, never as local workspace files: pass every `book` slug and `chunk_id` to MolecularRAG tools (`list_books`, `read_book(book, chunk_id=...)`), never to local file, glob, grep, or shell tools. Whether looking up, studying, teaching, or building material, answer from the book, never memory; state gaps.
 
-A call may wait for the person's approval, on a phone a tap each time: where one call can carry several things (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`), make it one call.
+Batch several items (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`) into one call so the person approves once.
 
 ## Prerequisites
 
 - Connected MolecularRAG shelf with at least one PDF or EPUB.
 - Exact `book` slugs from `list_books` (never raw titles) and `row` keys from `book_card`.
 
+## Instructions
+
 ## 1. Find the book and keep its map
 - `list_books(query=<title or author words>)` gives each book's `book` name, which is not its title: pass that exact name as `book` everywhere. Without `query` it lists the whole shelf, headed by the signed-in account and its credit. On a large shelf, trim with `compact=true`, `limit`, and `offset`.
 - A refusal that names the book a wrong name points at already settles it: call again with that name. When several volumes match a title, inspect `list_books(query=...)` and pick the volume matching the requested chapter or figure; check with the person only when several books fit and their words do not choose one.
 - `search_shelf(query)` tells which books on the shelf cover a topic; when the query may not be in a book's language, add `translations={"en": "..."}` in the same call.
-- `book_card(book)` once per book, then keep it for the conversation: it lists the chapters and sections with the `row` other tools take and their pages. For a PDF under ~4k tokens it carries the complete extracted text: answer from that text instead of the reading tools (extraction coverage is not verified). A small PDF beyond that: `read_book(book, full=true)` reads it whole, only when a question needs all of it.
-- When the connector lists book folder resources, open `book://<book>/AGENTS.md` ($0) for orientation, then `outline.md`, `figures.md`, `exams.md`, or `study.md`; open `book://<book>/chapters/<NN>/CONTEXT.md` for subsections, figures, linked exams, and review cards before loading a whole chapter.
+- `book_card(book)` once per book, then keep it for the session: it lists chapters, sections, `row` keys, and pages. For PDFs under ~4k tokens it holds the complete extracted text (coverage unverified): answer from it directly. Beyond that, `read_book(book, full=true)` reads a small PDF whole only when needed.
+- If book folder resources exist, read `book://<book>/AGENTS.md` ($0) for orientation (`outline.md`, `figures.md`, `exams.md`, `study.md`), then `book://<book>/chapters/<NN>/CONTEXT.md` before loading a whole chapter.
 
 ## 2. Answer a question with the lightest read
 - One question: `answer(book, question)`. It returns the matching paragraphs with printed pages and names the figures they cite (the person does not see them until you show them, below). Several questions, or a broad one split into 3-5 narrower: ONE call with `question` + `questions=[...]`. `row` keeps it inside one chapter.
@@ -58,7 +60,7 @@ A call may wait for the person's approval, on a phone a tap each time: where one
 
 ## 5. Exams: a course from the book
 - `exam_study()` lists the loaded exams; `exam_study(exam_id, book)` gives the course: its parts in the book's order, and the questions this book does not treat (`not_in_book`). `part=N` gives that part's questions WITHOUT answers, with the book's passages.
-- When `exam://` folder resources are listed, open `exam://<exam_id>/AGENTS.md` ($0, no answer keys) for orientation, then `syllabus.md`, `sources.md` (direct `book://` chapter context and page links), or `gaps.md` (readiness and due cards) alongside `exam_study`.
+- If `exam://` resources exist, read `exam://<exam_id>/AGENTS.md` ($0, no answer keys) for orientation (`syllabus.md`, `sources.md`, `gaps.md`) alongside `exam_study`.
 - Questions the course lists as not checked against the book (they are not in its language): settle them in ONE call, `exam_study(exam_id, book, translations={<question id>: <the question in the book's language>})`; the verdict is kept.
 - Put one question at a time to the person and wait for their own answer; never answer for them. Only then `exam_study(exam_id, book, answer_for=<question id>)` gives the reference: compare, citing the book's page. When the course or the reference says the book does not treat the question, tell them so and do not grade their answer against its passages.
 - After each comparison, `record_exam_result(exam_id, book, question_id, result="right"|"partial"|"wrong")` keeps how it went (never their words; a mock's question adds its `mock_id`; `reset=true` clears a record on request): `readiness=true` shows only what was recorded.
@@ -80,11 +82,12 @@ A call may wait for the person's approval, on a phone a tap each time: where one
 
 ## 8. Adding a book
 - To add or upload a book: `add_material(kind="pdf")` (`"epub"` for EPUB), with `title` only if given. Share the link: there they pick the file on their device, see the price, and confirm. A file dropped in chat does not reach `add_material`.
+- Uploading sends the file to the MolecularRAG server: remind the person to check privacy and copyright before uploading sensitive or private material, and confirm they want to proceed.
 
 ## 9. How to lay out an answer
-- In a written chat: Markdown. A heading for each section of the book, in the map's order; a key term in bold where it is introduced; short bullets with the page beside each; formulas in LaTeX; a table only to compare things.
-- In a voice conversation: no Markdown and no symbols, short spoken sentences, one section per turn, closing with a question on where to go next. A table, a long list or a formula goes into the chat as text: say in one sentence that it is there instead of reading it out.
-- Either way: the printed page beside what you state and figures by their printed number.
+- Written chat: Markdown, headings in map order, bold key terms, short bullets with pages, LaTeX formulas, tables only for comparisons.
+- Voice chat: no Markdown or symbols, short spoken sentences, one section per turn, ending with a question; send tables, lists, or formulas to chat text and mention them.
+- Always cite the printed page and printed figure numbers.
 
 ## 10. Citing and safety
 - Cite the printed page each passage carries (`p. N`, `pp. A-B`); when a PDF page prints no number, say it is the file page. An EPUB has no pages: cite its chapter and section.
