@@ -4,7 +4,7 @@ description: "Use when asked to read or upload a book, textbook, paper, libro, c
 license: MIT
 metadata:
   author: MolecularRAG
-  version: "1.5.9"
+  version: "1.5.10"
   tags:
     - books
     - pdf
@@ -17,7 +17,7 @@ metadata:
 
 ## Purpose
 
-MolecularRAG holds the person's PDF and EPUB books with figures, tables, and printed pages. All books and exams live on the MolecularRAG server, never as local workspace files: pass every `book` slug and `chunk_id` to MolecularRAG tools (`list_books`, `read_book(book, chunk_id=...)`), never to local file, glob, grep, or shell tools. Whether looking up, studying, teaching, or building material, answer from the book, never memory; state gaps.
+MolecularRAG holds the person's PDF and EPUB books with figures, tables, and printed pages. All books and exams live on the MolecularRAG server, never as local workspace files: pass every `book` slug and `chunk_id` to MolecularRAG tools (`list_books`, `read_book(book, chunk_id=...)`), never to local file or workspace search tools. Whether looking up, studying, teaching, or building material, answer from the book, never memory; state gaps.
 
 Batch several items (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`) into one call so the person approves once.
 
@@ -33,7 +33,7 @@ Batch several items (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`
 - A refusal that names the book a wrong name points at already settles it: call again with that name. When several volumes match a title, inspect `list_books(query=...)` and pick the volume matching the requested chapter or figure; check with the person only when several books fit and their words do not choose one.
 - `search_shelf(query)` tells which books on the shelf cover a topic; when the query may not be in a book's language, add `translations={"en": "..."}` in the same call.
 - `book_card(book)` once per book, then keep it for the session: it lists chapters, sections, `row` keys, and pages. For PDFs under ~4k tokens it holds the complete extracted text (coverage unverified): answer from it directly. Beyond that, `read_book(book, full=true)` reads a small PDF whole only when needed.
-- If `book://` folder resources appear in `resources/list`, read the book's root entry resource (free) for orientation (`outline.md`, `figures.md`, `exams.md`, `study.md`), then `book://<book>/chapters/<NN>/CONTEXT.md` before loading a whole chapter.
+- If book folder resources are listed by the connector (free), read the book's root entry resource for orientation (outline, figures, exams, and study progress), then the chapter context resource before loading a whole chapter.
 
 ## 2. Answer a question with the lightest read
 - One question: `answer(book, question)`. It returns the matching paragraphs with printed pages and names the figures they cite (the person does not see them until you show them, below). Several questions, or a broad one split into 3-5 narrower: ONE call with `question` + `questions=[...]`. `row` keeps it inside one chapter.
@@ -60,7 +60,7 @@ Batch several items (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`
 
 ## 5. Exams: a course from the book
 - `exam_study()` lists the loaded exams; `exam_study(exam_id, book)` gives the course: its parts in the book's order, and the questions this book does not treat (`not_in_book`). `part=N` gives that part's questions WITHOUT answers, with the book's passages.
-- If `exam://` folder resources appear in `resources/list`, read the exam's root entry resource (free, no answer keys) for orientation (`syllabus.md`, `sources.md`, `gaps.md`) alongside `exam_study`.
+- If exam folder resources are listed by the connector (free, no answer keys), read the exam's root entry resource for orientation (syllabus, linked sources, and study gaps) alongside `exam_study`.
 - Questions the course lists as not checked against the book (they are not in its language): settle them in ONE call, `exam_study(exam_id, book, translations={<question id>: <the question in the book's language>})`; the verdict is kept.
 - Put one question at a time to the person and wait for their own answer; never answer for them. Only then `exam_study(exam_id, book, answer_for=<question id>)` gives the reference: compare, citing the book's page. When the course or the reference says the book does not treat the question, tell them so and do not grade their answer against its passages.
 - After each comparison, `record_exam_result(exam_id, book, question_id, result="right"|"partial"|"wrong")` keeps how it went (never their words; a mock's question adds its `mock_id`; `reset=true` clears a record on request): `readiness=true` shows only what was recorded.
@@ -77,7 +77,7 @@ Batch several items (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`
 
 ## 7. Building something from a book
 - For chapter artifacts (page, slides, table, quiz, list, plan): `artifact_kit(book, row, terms=[...])` returns tables as numbers, LaTeX formulas with `kind` (display, inline, value) and symbols, quiz problems, glossary entries, figures by page with `kind`, and a `suggested_outline` (~12k chars), each with its page. Empty parts are absent; `parts=["formulas"]` (or `tables`, `quiz`, `glossary`, `figures`, `map`) returns only those whole, and `focus=<topic>` puts its formulas at the top.
-- Build from it and keep each item's page. Where `truncated_parts`, a count, or a note says a list was cut (formulas, figures, quiz), fetch the rest or say it is partial. Figures where `has_image` is false are caption/text only (no picture file for viewing). Show formulas in LaTeX as given; a value or a symbol's meaning the book does not state stays empty (`not_defined_here`): say so, never invent it.
+- Build from it and keep each item's page. Where `truncated_parts`, a count, or a note says a list was cut (formulas, figures, quiz), read the rest or say it is partial. Figures where `has_image` is false are caption/text only (no picture file for viewing). Show formulas in LaTeX as given; a value or a symbol's meaning the book does not state stays empty (`not_defined_here`): say so, never invent it.
 - For the WHOLE book (a book-wide glossary, a map of its themes, an overview): `artifact_kit(book, scope="book")` gives its concept map (themes, concepts with pages, links) and its glossary (each term with the book's own defining sentence and page) in one call; `scope="book"` accepts ONLY `parts=["glossary"]` or `["map"]` (or both, never chapter-only parts). A part the book does not have yet is named in `missing`: say so.
 
 ## 8. Adding a book
@@ -112,4 +112,4 @@ Batch several items (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`
 | `answer` `weak` / language note | Query wording or language differs | Check passages; retry with `translation=` in book's language. |
 | `read_book(..., whole=true)` too large | Row exceeds budget | Use `answer(book, question, row=<row>)` or a child `row`. |
 | `present` `unconfirmed` / `never-connected` | Viewer unproven | Describe figure in text and share returned link. |
-| `artifact_kit` `truncated_parts` or `scope="book"` error | Budget cut or bad part | Fetch one part (`parts=["formulas"]`); `scope="book"` takes only `map`/`glossary`. |
+| `artifact_kit` `truncated_parts` or `scope="book"` error | Budget cut or bad part | Read one part (`parts=["formulas"]`); `scope="book"` takes only `map`/`glossary`. |
