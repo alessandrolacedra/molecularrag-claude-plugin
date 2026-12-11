@@ -1,10 +1,10 @@
 ---
 name: study-from-books
-description: "Use when asked about a book, textbook, paper, libro, capitolo, PDF, EPUB, uploading, chapter, page, figure, or exam — books live on MolecularRAG, not local files. Loads the required MolecularRAG tool workflow: slugs, translations, page/EPUB citations, figures, study kits, exams, and adding files. Do not use for web searches, coding, or trivia."
+description: "Use when asked to read or upload a book, textbook, paper, libro, capitolo, PDF, EPUB, chapter, page, figure, or exam — books live on MolecularRAG, not local files. Loads the required MolecularRAG tool workflow: slugs, translations, page/EPUB citations, figures, study kits, exams, and uploads. Do not use for web searches, coding, or trivia."
 license: MIT
 metadata:
   author: MolecularRAG
-  version: "1.5.7"
+  version: "1.5.8"
   tags:
     - books
     - pdf
