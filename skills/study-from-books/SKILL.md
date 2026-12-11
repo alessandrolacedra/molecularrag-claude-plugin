@@ -4,7 +4,7 @@ description: "Use when asked about a book, textbook, paper, libro, capitolo, PDF
 license: MIT
 metadata:
   author: MolecularRAG
-  version: "1.5.5"
+  version: "1.5.6"
   tags:
     - books
     - pdf
@@ -31,6 +31,7 @@ A call may wait for the person's approval, on a phone a tap each time: where one
 - A refusal that names the book a wrong name points at already settles it: call again with that name. When several volumes match a title, inspect `list_books(query=...)` and pick the volume matching the requested chapter or figure; check with the person only when several books fit and their words do not choose one.
 - `search_shelf(query)` tells which books on the shelf cover a topic; when the query may not be in a book's language, add `translations={"en": "..."}` in the same call.
 - `book_card(book)` once per book, then keep it for the conversation: it lists the chapters and sections with the `row` other tools take and their pages. For a PDF under ~4k tokens it carries the complete extracted text: answer from that text instead of the reading tools (extraction coverage is not verified). A small PDF beyond that: `read_book(book, full=true)` reads it whole, only when a question needs all of it.
+- When the connector lists book folder resources, open `book://<book>/AGENTS.md` ($0) for orientation, then `outline.md`, `figures.md`, `exams.md`, or `study.md`; open `book://<book>/chapters/<NN>/CONTEXT.md` for subsections, figures, linked exams, and review cards before loading a whole chapter.
 
 ## 2. Answer a question with the lightest read
 - One question: `answer(book, question)`. It returns the matching paragraphs with printed pages and names the figures they cite (the person does not see them until you show them, below). Several questions, or a broad one split into 3-5 narrower: ONE call with `question` + `questions=[...]`. `row` keeps it inside one chapter.
@@ -57,6 +58,7 @@ A call may wait for the person's approval, on a phone a tap each time: where one
 
 ## 5. Exams: a course from the book
 - `exam_study()` lists the loaded exams; `exam_study(exam_id, book)` gives the course: its parts in the book's order, and the questions this book does not treat (`not_in_book`). `part=N` gives that part's questions WITHOUT answers, with the book's passages.
+- When `exam://` folder resources are listed, open `exam://<exam_id>/AGENTS.md` ($0, no answer keys) for orientation, then `syllabus.md`, `sources.md` (direct `book://` chapter context and page links), or `gaps.md` (readiness and due cards) alongside `exam_study`.
 - Questions the course lists as not checked against the book (they are not in its language): settle them in ONE call, `exam_study(exam_id, book, translations={<question id>: <the question in the book's language>})`; the verdict is kept.
 - Put one question at a time to the person and wait for their own answer; never answer for them. Only then `exam_study(exam_id, book, answer_for=<question id>)` gives the reference: compare, citing the book's page. When the course or the reference says the book does not treat the question, tell them so and do not grade their answer against its passages.
 - After each comparison, `record_exam_result(exam_id, book, question_id, result="right"|"partial"|"wrong")` keeps how it went (never their words; a mock's question adds its `mock_id`; `reset=true` clears a record on request): `readiness=true` shows only what was recorded.
