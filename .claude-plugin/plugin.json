@@ -1,7 +1,7 @@
 {
   "name": "molecularrag",
   "displayName": "MolecularRAG",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "description": "Your own PDF and EPUB books and documents in Claude, through the MolecularRAG connector: answers cited to the printed page, figures shown and zoomed, and artifacts (slides, cheat sheets, plans, quizzes, interactive pages) built from the book's own tables, formulas, terms and figures. Also exams to practise on and review cards.",
   "author": {
     "name": "MolecularRAG",
