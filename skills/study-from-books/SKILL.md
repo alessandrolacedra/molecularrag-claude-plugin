@@ -4,7 +4,7 @@ description: "Use when asked to read or upload a book, textbook, paper, libro, c
 license: MIT
 metadata:
   author: MolecularRAG
-  version: "1.5.10"
+  version: "1.5.11"
   tags:
     - books
     - pdf
@@ -48,9 +48,9 @@ Batch several items (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`
 
 ## 3. Figures: looking is not showing
 - `book_figure(book, figure_id=...)` (or `label=`, or `figure_ids=[...]` for several in one call) hands YOU a figure (picture, caption, page), e.g. to read small labels before explaining them. The person sees nothing from it.
-- To SHOW figures: take their `figure_id` from `answer`, `search_book` (`kind="figure"`), `read_book`, then ONE `present(book, figure_ids=[...], heading=..., notes=[{figure_id, title, why}])`, heading and notes in the person's language. It opens one interactive viewer with zoom and full screen; `page=...` shows a whole printed page of a PDF instead. When `answer` names a figure for the passage you cite, `present` that figure and say its printed page.
+- To SHOW figures: never guess a `figure_id`; copy exact IDs returned by `answer`, `search_book(book, query=<printed label>, how="words", kind="figure")`, `read_book`, `artifact_kit`, then ONE `present(book, figure_ids=[...], heading=..., notes=[{figure_id, title, why}])`, heading and notes in the person's language. It opens one interactive viewer with zoom and full screen; `page=...` shows a whole printed page of a PDF instead (check `pageless` before page views: on a pageless EPUB, show figures by `figure_id` and read via `row`, `chunk_id`, or `file_sections`). When `answer` names a figure for the passage you cite, `present` that figure and say its printed page.
 - Say what the person sees only as far as the result does: `unconfirmed` or `never-connected` there means no viewer is proven on their screen, so say the figure in words and give the link the result offers. Where the viewer sits (in the chat, beside it, full screen on a phone) is the app's choice: never describe its layout.
-- Each `present` opens a NEW viewer. Once one is open, move it: `move_viewer(book, figure_id=...)`, `viewer=<id>` to target one open viewer, `figure_ids=[...]` to add figures, `label=<words printed on the figure>` to light a part, `zoom="in"|"out"|"fit"`, `page=...` / `file_page=...` / `page_of=<figure_id>` for a whole page, `show="all"` back to every picture, or `close=true` to free a viewer slot. A new `present` only when the person scrolled away from the viewer or asks for a new one: on screen it can take the open viewer's place.
+- Each `present` opens a NEW viewer. Once one is open, move it: `move_viewer(book, figure_id=...)`, `viewer=<id>` to target one open viewer, `figure_ids=[...]` to add figures, `label=<words printed on the figure>` to light a part, `zoom="in"|"out"|"fit"`, `page=...` / `file_page=...` / `page_of=<figure_id>` for a whole PDF page (not pageless EPUBs), `show="all"` back to every picture, or `close=true` to free a viewer slot. A new `present` only when the person scrolled away from the viewer or asks for a new one: on screen it can take the open viewer's place.
 - In a voice conversation every call lands before your words are heard: move the viewer ONCE per turn, to the figure you are about to explain, and light its parts with `move_viewer(label=..., said_before=<your words before that name>)`.
 
 ## 4. Explain a chapter
@@ -79,9 +79,10 @@ Batch several items (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`
 - For chapter artifacts (page, slides, table, quiz, list, plan): `artifact_kit(book, row, terms=[...])` returns tables as numbers, LaTeX formulas with `kind` (display, inline, value) and symbols, quiz problems, glossary entries, figures by page with `kind`, and a `suggested_outline` (~12k chars), each with its page. Empty parts are absent; `parts=["formulas"]` (or `tables`, `quiz`, `glossary`, `figures`, `map`) returns only those whole, and `focus=<topic>` puts its formulas at the top.
 - Build from it and keep each item's page. Where `truncated_parts`, a count, or a note says a list was cut (formulas, figures, quiz), read the rest or say it is partial. Figures where `has_image` is false are caption/text only (no picture file for viewing). Show formulas in LaTeX as given; a value or a symbol's meaning the book does not state stays empty (`not_defined_here`): say so, never invent it.
 - For the WHOLE book (a book-wide glossary, a map of its themes, an overview): `artifact_kit(book, scope="book")` gives its concept map (themes, concepts with pages, links) and its glossary (each term with the book's own defining sentence and page) in one call; `scope="book"` accepts ONLY `parts=["glossary"]` or `["map"]` (or both, never chapter-only parts). A part the book does not have yet is named in `missing`: say so.
+- HTML decks: collapse multi-column grids to 1 column (`@media (max-width: 900px)`) and set `min-height: 0; overflow-y: auto` on slide bodies to prevent header/footer overlap. Apply optional `style` from `artifact_kit(book, scope="book")` to `:root` and omit heavy outer borders on framed figures (when omitted on B&W books, use a minimal default).
 
 ## 8. Adding a book
-- To add or upload a book: `add_material(kind="pdf")` (`"epub"` for EPUB), with `title` only if given. Share the link: there they pick the file on their device, see the price, and confirm. A file dropped in chat does not reach `add_material`.
+- To add or upload a book (up to 500 MiB): `add_material(kind="pdf")` (`"epub"` for EPUB), with `title` only if given. Share the link: there they pick the file on their device, see the price, and confirm. A file dropped in chat does not reach `add_material`.
 - Uploading sends the file to the MolecularRAG server: remind the person to check privacy and copyright before uploading sensitive or private material, and confirm they want to proceed.
 
 ## 9. How to lay out an answer
@@ -112,4 +113,6 @@ Batch several items (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`
 | `answer` `weak` / language note | Query wording or language differs | Check passages; retry with `translation=` in book's language. |
 | `read_book(..., whole=true)` too large | Row exceeds budget | Use `answer(book, question, row=<row>)` or a child `row`. |
 | `present` `unconfirmed` / `never-connected` | Viewer unproven | Describe figure in text and share returned link. |
+| `pageless` refusal | Page view on an EPUB | Show by `figure_id`; read via `row`, `chunk_id`, or `file_sections`. |
+| `no-such-figure` refusal | Guessed `figure_id` | Find exact `figure_id` with `search_book(book, query=<label>, how="words", kind="figure")`. |
 | `artifact_kit` `truncated_parts` or `scope="book"` error | Budget cut or bad part | Read one part (`parts=["formulas"]`); `scope="book"` takes only `map`/`glossary`. |
